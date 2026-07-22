@@ -14,14 +14,25 @@ time.sleep(2)
 driver.find_element(By.ID, "username").send_keys("student")
 
 # 4. إدخال كلمة المرور تلقائياً
-driver.find_element(By.ID, "password").send_keys("Password123")
+driver.find_element(By.ID, "password").send_keys("Password1283")
 time.sleep(1)
 
 # 5. الضغط على زر Submit تلقائياً
 driver.find_element(By.ID, "submit").click()
 
 # 6. الانتظار 5 ثوانٍ لمشاهدة النتيجة
-time.sleep(5)
+# الانتظار لمشاهدة النتيجة
+time.sleep(2)
 
-# 7. إغلاق المتصفح تلقائياً
+# التقاط نص رسالة الخطأ وطباعته
+error_text = driver.find_element(By.ID, "error").text
+print("Error text is:", error_text)
+
+# التقييم التلقائي للاختبار (نجاح أم فشل)
+if "invalid" in error_text:
+    print("TEST PASSED: System rejected the wrong password!")
+else:
+    print("TEST FAILED: Unexpected system behavior.")
+
+# إغلاق المتصفح تلقائياً
 driver.quit()
